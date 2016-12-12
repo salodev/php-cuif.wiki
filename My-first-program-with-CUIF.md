@@ -62,7 +62,7 @@ Let Me show it:
 class MyFirstApplication extends cuif\Application {
     public function main() {
         $this->alertWindow('Hello!', 'Hello Salomon!', function() {
-	    $this->end();
+            $this->end();
         });
     }
 }
