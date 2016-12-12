@@ -5,7 +5,6 @@ So, what can you do async? Timing functions, by timeout, or intervals. MySQL que
 ```php
 class MyFirstApplication extends cuif\Application {
     public function main() {  // CUIF will call the main();
-        // $this->openWindow('MyFirstWindow', array('name'=>'Salomon')); // my name, change it for your.		
 		/**
 		 * First I am setting the timeout. Past 10 seconds your challenge is over.
 		 * Note that I am storing the Worker Task ID into a $taskIndex variable, because
