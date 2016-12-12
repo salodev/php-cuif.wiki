@@ -50,7 +50,7 @@ With CUIF you can allow to user keep using your program while data from database
 
 ```php
 /**
- * An instance of MysqlConnection
+ * An instance of \salodev\MysqlConnection
  */
 $this->_connection->query("SELECT * FROM projects WHERE name LIKE '%{$search}%'", function($rs) {
     // list is an instance of ListBox in the window.
@@ -58,3 +58,7 @@ $this->_connection->query("SELECT * FROM projects WHERE name LIKE '%{$search}%'"
 });
 ```
 Note that, you receive the entire RecordSet array through a callback function, not by value return. It is because MysqlConnection does not block the process until receive data. Instead add a task to the Worker, to listen for incoming data from the db server, and so use your callback.
+
+## Why salodev namespace?
+Because CUIF is built based on my salodev repository of classes and wrappers for common tasks.
+Yo can see that Worker class (base of CUIF) is under salodev. CUIF just add control for console, screen, visual objects, and connect all things in a easy way for You.
