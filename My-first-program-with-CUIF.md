@@ -71,5 +71,10 @@ Note how in a simple method call you can resolve two problems:
 - open a simple window with their title and a message.
 - provide a listener for close window via callback.
 
+Not only an alertWindow is improved by Application class. Please take a look for other methods:
+ - *promptWindow()* Allow you ask something to user, and receive their response into a callback function.
+ - *confirmWindow()* Similar to prompt, but in this case you provide callbacks for accept or cancel actions.
+ - *getActiveWindow()* Returns the top screen window.
+ - more...
 
-
+Inspect Application class definition and discover that are ready for you. Methods name tell right that they do.
