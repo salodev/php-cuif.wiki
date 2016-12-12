@@ -1,4 +1,4 @@
-I will make things easy.. In a few lines you going to learn how create your first application that opens a Window that tells "Hello word"... In addition with a button to finish the program.
+I will make things easy.. In a few lines you going to learn how create your first application that opens a Window that tells "Hello world!"... In addition with a button to finish the program.
 
 Let me start:
 
@@ -51,6 +51,25 @@ class MyFirstWindow extends cuif\Window {
  * At this point dont worry about how CUIF make it. Just try it!
  */
 cuif\CUIF::StartApplication('MyFirstApplication', false);
-
-// Congratulations! Your first application is running! 
 ```
+
+Congratulations! Your first application is running! 
+
+But, if you just want show an alert window don't need to write a new class. Application class improve a set of pre-built actions that aim to resolve common tasks, like `alertWindow()` method. 
+Let Me show it:
+
+```php
+class MyFirstApplication extends cuif\Application {
+    public function main() {
+	$this->alertWindow('Hello!', 'Hello Salomon!', function() {
+	    $this->end();
+        });
+    }
+}
+```
+Note how in a simple method call you can resolve two problems:
+- open a simple window with their title and a message.
+- provide a listener for close window via callback.
+
+
+
