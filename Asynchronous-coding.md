@@ -44,3 +44,17 @@ When you call to cuif\CUIF::StartApplication, a main task is added to worker: Re
 So when a key is pressed the application is notified and it do 'that must do' on key press event.
 
 Because it, I told that CUIF is an event-driven framework.
+
+## Example with SQL query
+With CUIF you can allow to user keep using your program while data from database server comes. In other words you can avoid the blocking, or your MUST avoid the blocking. An example:
+
+```
+/**
+ * An instance of MysqlConnection
+ */
+$this->_connection->query("SELECT * FROM projects WHERE name LIKE '%{$search}%'", function($rs) {
+    // list is an instance of ListBox in the window.
+    $this->list->setData($rs);
+});
+```
+Note that, you receive the entire RecordSet array through a callback function, not by value return. It is because MysqlConnection does not block the process until receive data. Instead add a task to the Worker, to listen for incoming data from the db server, and so use your callback.
