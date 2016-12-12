@@ -23,7 +23,7 @@ class MyFirstApplication extends cuif\Application {
  * 
  * Notes how is easy create a label box and a button.
  * 
- * And finaly I want to higliht de event-driven design of CUIF, that allow you
+ * And finaly I want to higliht the event-driven design of CUIF, that allow you
  * control the flow of your progran listening for user interaction with any
  * visual element.
  * 
