@@ -77,4 +77,4 @@ Not only an alertWindow is improved by Application class. Please take a look for
  - *getActiveWindow()* Returns the top screen window.
  - more...
 
-Inspect Application class definition and discover that are ready for you. Methods name tell right that they do.
+Inspect Application class definition and discover that are ready for you. Methods name tell right what they do.
