@@ -3,22 +3,54 @@ I will make things easy.. In a few lines you going to learn how create your firs
 Let me start:
 
 ```php
+/**
+ * First, I am creating MyFirstApplication extending of abstract class
+ * that defines default behaves and methods that make some stuffs for you.
+ * The main() method is essencial. Like C is the start method.
+ * 
+ * Since I am opening a new window passing to it the 'name' parameter.
+ */
 class MyFirstApplication extends cuif\Application {
     public function main() {  // CUIF will call the main();
         $this->openWindow('MyFirstWindow', array('name'=>'Salomon')); // my name, change it for your.
     }
 }
 
+/**
+ * Now I am creating MyFirstWindow that extends of a concrete class Window.
+ * Is a best practise exending instead use Window. I let you use it directly for
+ * special cases where not make sense specify a window subtype.
+ * 
+ * Notes how is easy create a label box and a button.
+ * 
+ * And finaly I want to higliht de event-driven design of CUIF, that allow you
+ * control the flow of your progran listening for user interaction with any
+ * visual element.
+ * 
+ * Pressing the button your fist application ends.
+ */
 class MyFirstWindow extends cuif\Window {
     public function init(array $params = array()) {
 		$this->title = 'HELLO!';
 		$this->height = 4;
+		
         $this->createLabelBox(1, 0, 'Hello ' . $params['name'] . '!');
-		$this->createButton(1, 3, 'Hello CUIF!!')->bind('press', function() {
+		$button = $this->createButton(1, 3, 'Hello CUIF!!');
+		
+		$button->bind('press', function() {
 			$this->_application->end();
 		});
     }
 }
 
+/**
+ * The essential point to start... To an application runs and keep alive,
+ * CUIF need make a some thinks such setup your console, 
+ * listen the Standar Input, catch possible errors, and keep your program alive!
+ * 
+ * At this point dont worry about how CUIF make it. Just try it!
+ */
 cuif\CUIF::StartApplication('MyFirstApplication', false);
+
+// Congratulations! Your first application is running! 
 ```
