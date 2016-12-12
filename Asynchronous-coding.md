@@ -32,4 +32,16 @@ class MyFirstApplication extends cuif\Application {
 		});
     }
 }
+cuif\CUIF::StartApplication('MyFirstApplication', false);
 ```
+
+Open a new terminal... and explore your process list. You will not find a child process. Because CUIF es not forks.
+CUIF start using something I called Worker. It is a kind of EvenetLoop implementation.
+What is it? A simple class that provides a Start() method that just make a while(true) for keep your program alive, but into loop, it proccess a stack of tasks that prevously or during the loop are stacked with AddTask() method.
+
+Timer class adds tasks to Worker class. It is the way CUIF works, and it is the basic architecture for (almost) all things that CUIF do.
+
+When you call to cuif\CUIF::StartApplication, a main task is added to worker: Reading the standard input.
+So when a key is pressed the application is notified and it do 'that must do' on key press event.
+
+Because it, I told that CUIF is an event-driven framework.
