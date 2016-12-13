@@ -56,3 +56,23 @@ class MyService {
 
 You may thing that it is very large, but thinking that you will write MyService class one time, so is not. Plus, you can use `MyService::CallService()` directly, and not implementing a method for each controller of your application.
 About the `::GetCreateConnection()` method, you can decide how save connection info: Harcoded into method, into a class constant, or defined into a config file, loaded at start application. I vote for last.
+
+## Typifing and Hinting so as possible.
+Since PHP is a POO language, yet is not supporting all features of a well POO. Returning types are available from PHP 7. For lastest versions, you may simulate it for your IDE with doc notation. Example:
+```php
+// PHP 7 style:
+class MyService
+    static public function CallService( /* ... */ ):Deferred {
+    }
+}
+// PHP 5 style:
+class MyService {
+    /**
+     * @return Deferred
+     */
+    static public function CallService( /* ... */ ) {
+    }
+}
+```
+The second case is not useful for PHP, because I declared return type into a comment. But is useful for your ide that will parse it like a real return type declaration.
+It will help you to share code with other developers and they learn quikly what your application does.
