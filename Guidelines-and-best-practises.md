@@ -28,19 +28,31 @@ Note that, on press "login" button, I am not making any query to database for va
 Digging in MyService example class you can find other interesting things:
 ```php
 class MyService {
+    static private $_connection = null;
     static public function Login($user, $pass) {
         return self::CallService('login', array($user, $pass));
     }
     static public function CallService($serviceName, array $parameters = array()) {
         $deferred = new \salodev\Deferred();
-        $socket = self::GetCreateSocket();
+        $conn = self::GetCreateConnection();
         $string = json_encode(array($serviceName, $parameters));
-        $socket->writeAndReadAsync($string, function($return) use ($deferred) {
+        $conn->writeAndReadAsync($string, function($return) use ($deferred) {
             // Here you can validate format of service response, and look for any error,
             // so you may reject $deferred instance.
             $deferred->resolve($return);
         });
         return $deferred;
     }
+    static public function GetCreateConnection() {
+        if (!self::$_connection) {
+            $conn = new \salodev\SocketClient();
+            $conn->open('tcp://127.0.0.1', 3000, 3000); // host, port, timeout.
+            self::$_connection = $conn;
+        }
+        return self::$_connection;
+    }
 }
 ```
+
+You may thing that it is very large, but thinking that you will write MyService class one time, so is not. Plus, you can use `MyService::CallService()` directly, and not implementing a method for each controller of your application.
+About the `::GetCreateConnection()` method, you can decide how save connection info: Harcoded into method, into a class constant, or defined into a config file, loaded at start application. I vote for last.
