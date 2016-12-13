@@ -7,7 +7,7 @@ Tomorrow you may use WebOS for give to user an web accesible UI. So, when things
 ## Where I should put my code?
 Well. You must make your application isolated. Build it with a Object Oriented Schema. If you already have an application, make at least classes with static methods such as a facade for your application, or like an abstraction layer.
 
-Is a good practise put your application behind a webservice or a socket level service. I want to recommend it, because with CUIF you can write esaily an socket server, and `salodev` repo provides to you an abstraction class of socket.
+Is a good practise put your application behind a webservice or a socket level service. I want to recommend it, because with CUIF you can write esaily an socket server, and `salodev` repo provides to you an abstraction class of socket client, useful for create socket level APIs
 
 If you goin to use an webservice or socket service, make an abstraction class of your servie. It will help to you while be time of move the service of server, change its hostname, its port, or anyelse. I recommend that you use it with an static mehod.
 
