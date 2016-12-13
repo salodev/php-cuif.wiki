@@ -58,7 +58,7 @@ You may thing that it is very large, but thinking that you will write MyService 
 About the `::GetCreateConnection()` method, you can decide how save connection info: Harcoded into method, into a class constant, or defined into a config file, loaded at start application. I vote for last.
 
 ## Typifying so as possible.
-Since PHP is a POO language, yet is not supporting all features of a well POO language. Returning type declarations are available from PHP 7. For oldest versions, you may simulate it for your IDE with inline documentation. Example:
+Since PHP is a OOP language, yet is not supporting all features of a well OOP language. Returning type declarations are available from PHP 7. For oldest versions, you may simulate it for your IDE with inline documentation. Example:
 ```php
 // PHP 7 style:
 class MyService {
@@ -76,3 +76,15 @@ class MyService {
 ```
 The second case is not useful for PHP, because I declared return type into a comment. But is useful for your ide that will parse it like a real return type declaration.
 It will help you to share code with other developers and they learn quikly what your application does.
+
+## Not block the program.
+Please, take care about it. Is pretty important to give a good user experience to your users. So what things blocks my program? Well... things like this and more:
+ - Sleep
+ - mysqli_query() // mysqli::query();
+ - curl
+ - file_get_contents
+ - readfile
+ - stream with blocking reads: sockets, file pointers, standard input
+Please do not use it. Instead use `salodev` wrappers repo. There are many implementations OOP styled, that by default non blockes your program.
+
+Use the Deferred class for return async values. Use `Timer::Timeout(function() {/*your code*/}, $useconds);` instead sleep
