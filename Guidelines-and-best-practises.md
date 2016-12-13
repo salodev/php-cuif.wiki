@@ -57,11 +57,11 @@ class MyService {
 You may thing that it is very large, but thinking that you will write MyService class one time, so is not. Plus, you can use `MyService::CallService()` directly, and not implementing a method for each controller of your application.
 About the `::GetCreateConnection()` method, you can decide how save connection info: Harcoded into method, into a class constant, or defined into a config file, loaded at start application. I vote for last.
 
-## Typifing and Hinting so as possible.
-Since PHP is a POO language, yet is not supporting all features of a well POO. Returning types are available from PHP 7. For lastest versions, you may simulate it for your IDE with doc notation. Example:
+## Typifying so as possible.
+Since PHP is a POO language, yet is not supporting all features of a well POO language. Returning type declarations are available from PHP 7. For oldest versions, you may simulate it for your IDE with inline documentation. Example:
 ```php
 // PHP 7 style:
-class MyService
+class MyService {
     static public function CallService( /* ... */ ):Deferred {
     }
 }
