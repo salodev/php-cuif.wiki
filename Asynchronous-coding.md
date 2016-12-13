@@ -34,7 +34,7 @@ class MyFirstApplication extends cuif\Application {
 cuif\CUIF::StartApplication('MyFirstApplication', false);
 ```
 
-Open a new terminal... and explore your process list. You will not find a child process. Because CUIF es not forks.
+Open a new terminal... and explore your process list. You will not find a child process. Because CUIF does not forks.
 CUIF start using something I called Worker. It is a kind of EvenetLoop implementation.
 What is it? A simple class that provides a Start() method that just make a while(true) for keep your program alive, but into loop, it proccess a stack of tasks that prevously or during the loop are stacked with AddTask() method.
 
