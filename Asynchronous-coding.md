@@ -52,7 +52,8 @@ With CUIF you can allow to user keep using your program while data comes from da
 /**
  * An instance of \salodev\MysqlConnection
  */
-$this->_connection->query("SELECT * FROM projects WHERE name LIKE '%{$search}%'", function($rs) {
+$sql = "SELECT * FROM projects WHERE name LIKE '%{$search}%'";
+$this->_connection->query($sql, function($rs) {
     // list is an instance of ListBox in the window.
     $this->list->setData($rs);
 });
