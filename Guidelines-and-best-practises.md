@@ -30,9 +30,9 @@ Digging in MyService example class you can find other interesting things:
 class MyService {
     static private $_connection = null;
     static public function Login($user, $pass) {
-        return self::CallService('login', array($user, $pass));
+        return self::Call('login', array($user, $pass));
     }
-    static public function CallService($serviceName, array $parameters = array()) {
+    static public function Call($serviceName, array $parameters = array()) {
         $deferred = new \salodev\Deferred();
         $conn = self::GetCreateConnection();
         $string = json_encode(array($serviceName, $parameters));
@@ -54,8 +54,8 @@ class MyService {
 }
 ```
 
-You may think that it is very large, but thinking that you will write MyService class one time, so is not. Plus, you can use `MyService::CallService()` directly, and not implementing a method for each controller of your application.
-About the `::GetCreateConnection()` method, you can decide how save connection info: Harcoded into method, into a class constant, or defined into a config file, loaded at start application. I vote for last.
+You may think that it is very large, but thinking that you will write MyService class one time, so is not. Plus, you can use `MyService::Call()` directly, and not implementing a method for each controller of your application.
+About the `MyService::GetCreateConnection()` method, you can decide how save connection info: Harcoded into method, into a class constant, or defined into a config file, loaded at start application. I vote for last.
 
 ## Typifying so as possible.
 Since PHP is a OOP language, yet is not supporting all features of a well OOP language. Returning type declarations are available from PHP 7. For oldest versions, you may simulate it for your IDE with inline documentation. Example:
