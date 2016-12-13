@@ -68,7 +68,7 @@ class MyService {
 // PHP 5 style:
 class MyService {
     /**
-     * @return Deferred
+     * @return \salodev\Deferred
      */
     static public function CallService( /* ... */ ) {
     }
