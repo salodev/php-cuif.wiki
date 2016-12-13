@@ -62,7 +62,7 @@ Since PHP is a OOP language, yet is not supporting all features of a well OOP la
 ```php
 // PHP 7 style:
 class MyService {
-    static public function CallService( /* ... */ ):Deferred {
+    static public function CallService( /* ... */ ): \salodev\Deferred {
     }
 }
 // PHP 5 style:
