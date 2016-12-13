@@ -1,4 +1,4 @@
-With CUIF almost all is asyncronous. Please don't confuse with multi-task or parallelism. CUIF is a single threaded program. Async means that one portion or your code (ever passed through a callback function) will be executed later, by something that is waiting that an special event occurs.
+With CUIF almost all is asyncronous. Please don't confuse with multi-task or parallelism. CUIF is a single threaded program. Async means that one portion or your code (always passed through a callback function) will be executed later, by something that is waiting that an special event occurs.
 
 So, what can you do async? Timing functions, by timeout, or intervals. MySQL query, called async like ajax in the web. And much more. How? Simple. Let Me show:
 
