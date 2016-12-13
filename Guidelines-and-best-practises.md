@@ -9,7 +9,7 @@ Well. You must make your application isolated. Build it with a Object Oriented S
 
 Is a good practise put your application behind a webservice or a socket level service. I want to recommend it, because with CUIF you can write esaily an socket server, and `salodev` repo provides to you an abstraction class of socket client, useful for create socket level APIs
 
-If you goin to use an webservice or socket service, make an abstraction class of your servie. It will help to you while be time of move the service of server, change its hostname, its port, or anyelse. I recommend that you use it with an static mehod.
+If you going to use an webservice or socket service, make an abstraction class of your servie. It will help to you while be time of move the service of server, change its hostname, its port, or anyelse. I recommend that you use it with an static mehod.
 
 This example demostrates how you can isolate your UI app of your real application:
 ```php
