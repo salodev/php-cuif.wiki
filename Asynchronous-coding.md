@@ -8,7 +8,7 @@ class MyFirstApplication extends cuif\Application {
 		/**
 		 * First I am setting the timeout. Past 10 seconds your challenge is over.
 		 * Note that I am storing the Worker Task ID into a $taskIndex variable, because
-		 * when you confirm your name before timeout, I need removes it.
+		 * when you confirm your name before timeout, I need remove it.
 		 */
 		$taskIndex = salodev\Timer::TimeOut(function() {
 			$this->alertWindow('Time expired!', 'Try it again!', function() {
