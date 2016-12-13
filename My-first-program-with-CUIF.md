@@ -21,7 +21,7 @@ class MyFirstApplication extends cuif\Application {
  * Is a best practise exending instead use Window. I let you use it directly for
  * special cases where not make sense specify a window subtype.
  * 
- * Notes how is easy create a label box and a button.
+ * Note how is easy create a label box and a button.
  * 
  * And finaly I want to higliht the event-driven design of CUIF, that allow you
  * control the flow of your progran listening for user interaction with any
@@ -44,9 +44,9 @@ class MyFirstWindow extends cuif\Window {
 }
 
 /**
- * The essential point to start... To an application runs and keep alive,
+ * The essential point to start... To an application runs and keeps alive,
  * CUIF need make a some thinks such setup your console, 
- * listen the Standar Input, catch possible errors, and keep your program alive!
+ * listen the Standar Input, catch possible errors, and others more.
  * 
  * At this point dont worry about how CUIF make it. Just try it!
  */
@@ -55,7 +55,7 @@ cuif\CUIF::StartApplication('MyFirstApplication', false);
 
 Congratulations! Your first application is running! 
 
-But, if you just want show an alert window don't need to write a new class. Application class improve a set of pre-built actions that aim to resolve common tasks, like `alertWindow()` method. 
+But, if you just want show an alert window don't need to write a new class. Application class improves a set of pre-built actions that aim to resolve common tasks, like `alertWindow()` method. 
 Let Me show it:
 
 ```php
