@@ -46,7 +46,7 @@ So when a key is pressed the application is notified and it do 'that must do' on
 Because it, I told that CUIF is an event-driven framework.
 
 ## Example with SQL query
-With CUIF you can allow to user keep using your program while data from database server comes. In other words you can avoid the blocking, or your MUST avoid the blocking. An example:
+With CUIF you can allow to user keep using your program while data comes from database server. In other words you can avoid the blocking, or your MUST avoid the blocking. An example:
 
 ```php
 /**
