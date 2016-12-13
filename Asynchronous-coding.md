@@ -17,7 +17,7 @@ class MyFirstApplication extends cuif\Application {
 		}, 10000);
 		
 		/**
-		 * No I am asking your name... Try typing before 10 seconds. Since restart te app
+		 * Now I am asking your name... Try typing before 10 seconds. Since restart te app
 		 * and try wait for the timeout.
 		 * 
 		 * Note that... you cant type and delete your text into the input box,
