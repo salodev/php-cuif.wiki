@@ -20,7 +20,7 @@ class MyFirstApplication extends cuif\Application {
 		 * Now I am asking your name... Try typing before 10 seconds. Since restart te app
 		 * and try wait for the timeout.
 		 * 
-		 * Note that... you cant type and delete your text into the input box,
+		 * You may eperience how can type and delete your text into the input box,
 		 * meanwhile something in "background" is waiting for the timeout.
 		 */
 		$this->promptWindow('Hello!', 'Write your name in less than 10 seconds', null, function($value) use($to){
